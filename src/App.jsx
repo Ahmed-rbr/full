@@ -1,4 +1,4 @@
-import React from 'react'
+
 const pizzaData = [
   {
     name: "Focaccia",
@@ -12,7 +12,7 @@ const pizzaData = [
     ingredients: "Tomato and mozarella",
     price: 10,
     photoName: "pizzas/margherita.jpg",
-    soldOut: false,
+    soldOut: true,
   },
   {
     name: "Pizza Spinaci",
@@ -44,13 +44,16 @@ const pizzaData = [
   },
 ];
 
-const Pizza=()=>{   
+const Pizza=(props)=>{   
 
-   return<>
-   <img src="pizzas/focaccia.jpg" alt="" />
-    <h2>Pizza Prosciutto</h2>
-   <p>Tomato, mozarella, ham, aragula, and burrata cheese</p>
-   </> 
+   return(<li className={`pizza ${props.soldOut?"sold-out":""}`}>
+   <img src={props.image} alt={props.name} />
+   <div>
+    <h3>{props.name}</h3>
+   <p>{props.ingredients}</p>
+<span>{props.soldOut ? "Sold Out" : props.price}</span>   
+</div>
+   </li> )
 
 }
 
@@ -62,28 +65,42 @@ const Header = () => {
     </h1></header>
   )
 }
+const pizzaLength=pizzaData.length
 const Menu = () => {
   return (
     <main className='menu'>
-      <h2>Our Menu </h2>
-        <Pizza/>
-        <Pizza/>
-        <Pizza/>
-        <Pizza/>
+            <h2>Our Menu </h2>
 
+      {pizzaLength>0 ?(<> <p>Lorem ipsum dolor sit amet, consectetur 
+  .facere ratione in fugit adipisci totam vitae voluptate tempore?</p><ul className='pizzas'>
+        {pizzaData.map((pizza)=><Pizza key={pizza.name} name={pizza.name}  ingredients={pizza.ingredients}
+         image={pizza.photoName} soldOut={pizza.soldOut}  price={pizza.price} />)}
+</ul></>):<p>Coming Soon....</p>
+}
+       
     </main>
   )
 }
+const OpenStatus=({currentTime})=>{
+  return <div className="order">
+  <p>
+     {currentTime}, We are Currently Open
+      </p>
+
+  <button className="btn">Order</button>
+  </div>}
+
 const Footer = () => {
   const hour=new Date().getHours()
   const openHour=9
-  const closeHour=23
+  const currentTime =new Date().toLocaleTimeString()
+  const closeHour=22
   const isOpen=hour>=openHour&& hour<=closeHour
 
   return (
     <footer className='footer'>
-      {new Date().toLocaleTimeString()} 
-       ,  We are currently Open
+     {isOpen ?<OpenStatus currentTime={currentTime}/>
+       :<p> {currentTime},We are Currently Close</p> } 
     </footer>
   )
 }
